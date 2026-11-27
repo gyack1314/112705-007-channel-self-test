@@ -1,0 +1,241 @@
+{
+  "inventory": {
+    "routes": {
+      "c1": {
+        "board": "b",
+        "spill": [
+          "c2"
+        ]
+      },
+      "c2": {
+        "board": "b",
+        "spill": [
+          "c1"
+        ]
+      },
+      "c3": {
+        "board": "b",
+        "spill": []
+      },
+      "c4": {
+        "board": "b2",
+        "spill": []
+      }
+    },
+    "policy": {
+      "normal_min": 2,
+      "alert_independent_min": 2,
+      "alert_above": 20
+    },
+    "allow_envelope": {
+      "i1": [
+        [
+          13,
+          16
+        ],
+        [
+          15,
+          20
+        ]
+      ],
+      "i2": [
+        [
+          12,
+          16
+        ],
+        [
+          14,
+          18
+        ]
+      ]
+    }
+  },
+  "events": [
+    [
+      0,
+      "maint",
+      "test",
+      {
+        "id": "i1",
+        "channel": "c1",
+        "window": [
+          4,
+          11
+        ]
+      }
+    ],
+    [
+      1,
+      "maint",
+      "test",
+      {
+        "id": "i2",
+        "channel": "c3",
+        "window": [
+          7,
+          12
+        ]
+      }
+    ],
+    [
+      3,
+      "board",
+      "inject_start",
+      {
+        "test": "i1",
+        "board": "b",
+        "channel": "c1",
+        "observed": [
+          4,
+          5
+        ],
+        "relay": "r1"
+      }
+    ],
+    [
+      5,
+      "c1",
+      "sample",
+      {
+        "slots": [
+          5,
+          6
+        ],
+        "values": [
+          15,
+          17
+        ]
+      }
+    ],
+    [
+      5,
+      "c2",
+      "sample",
+      {
+        "slots": [
+          5,
+          6
+        ],
+        "values": [
+          15,
+          26
+        ]
+      }
+    ],
+    [
+      5,
+      "c3",
+      "sample",
+      {
+        "slots": [
+          5,
+          6
+        ],
+        "values": [
+          26,
+          24
+        ]
+      }
+    ],
+    [
+      5,
+      "c4",
+      "sample",
+      {
+        "slots": [
+          5,
+          6
+        ],
+        "values": [
+          26,
+          23
+        ]
+      }
+    ],
+    [
+      6,
+      "desk",
+      "claim",
+      {
+        "id": "deform-3",
+        "window": [
+          5,
+          6
+        ]
+      }
+    ],
+    [
+      7,
+      "board",
+      "disconnect",
+      {}
+    ],
+    [
+      8,
+      "c1",
+      "sample",
+      {
+        "slots": [
+          7,
+          8
+        ],
+        "values": [
+          3,
+          4
+        ]
+      }
+    ],
+    [
+      9,
+      "maint",
+      "inspect",
+      {
+        "tests": [
+          "i1",
+          "i2"
+        ]
+      }
+    ],
+    [
+      10,
+      "board",
+      "inject_end",
+      {
+        "test": "i1",
+        "observed": [
+          6,
+          7
+        ],
+        "relay": "r1"
+      }
+    ],
+    [
+      11,
+      "board",
+      "relay_correction",
+      {
+        "test": "i1",
+        "observed": [
+          5,
+          6
+        ],
+        "spill": [
+          "c2"
+        ],
+        "original_relay": "r1"
+      }
+    ],
+    [
+      12,
+      "desk",
+      "inspect",
+      {
+        "alert": "deform-3",
+        "tests": [
+          "i1",
+          "i2"
+        ]
+      }
+    ]
+  ]
+}
